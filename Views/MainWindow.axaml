@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        xmlns:vm="using:ActivityMonitor.ViewModels"
+        xmlns:v="using:ActivityMonitor.Views"
+        x:Class="ActivityMonitor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Monitor aktivity"
+        Width="1200" Height="800" MinWidth="720" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent">
+
+    <Panel>
+        <!-- Solid background when Mica/Acrylic is not available (and a tint over Acrylic) -->
+        <Border x:Name="FallbackBackground" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" />
+
+        <ui:NavigationView x:Name="Nav"
+                           PaneDisplayMode="Left"
+                           OpenPaneLength="220"
+                           IsSettingsVisible="False"
+                           IsBackButtonVisible="False"
+                           IsPaneToggleButtonVisible="True"
+                           SelectionChanged="OnNavigationSelectionChanged">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="Přehled" Tag="Overview" IsSelected="True">
+                    <ui:NavigationViewItem.IconSource><ui:SymbolIconSource Symbol="Home" /></ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Procesy" Tag="Processes">
+                    <ui:NavigationViewItem.IconSource><ui:SymbolIconSource Symbol="List" /></ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="CPU" Tag="Cpu">
+                    <ui:NavigationViewItem.IconSource>
+                        <ui:PathIconSource Data="M0,0H0.01V0.01Z M23.99,23.99H24V24Z M9,2V4H7A3,3 0 0 0 4,7V9H2V11H4V13H2V15H4V17A3,3 0 0 0 7,20H9V22H11V20H13V22H15V20H17A3,3 0 0 0 20,17V15H22V13H20V11H22V9H20V7A3,3 0 0 0 17,4H15V2H13V4H11V2H9Z M7,6H17A1,1 0 0 1 18,7V17A1,1 0 0 1 17,18H7A1,1 0 0 1 6,17V7A1,1 0 0 1 7,6Z M9,9H15V15H9Z" />
+                    </ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Paměť" Tag="Memory">
+                    <ui:NavigationViewItem.IconSource>
+                        <ui:PathIconSource Data="M0,0H0.01V0.01Z M23.99,23.99H24V24Z M2,7H22V15H20V17H18V15H16V17H14V15H10V17H8V15H6V17H4V15H2Z M4,9V13H20V9Z M6,10H8V12H6Z M10,10H12V12H10Z M14,10H16V12H14Z" />
+                    </ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Disk" Tag="Disk">
+                    <ui:NavigationViewItem.IconSource>
+                        <ui:PathIconSource Data="M0,0H0.01V0.01Z M23.99,23.99H24V24Z M4,4H20A2,2 0 0 1 22,6V18A2,2 0 0 1 20,20H4A2,2 0 0 1 2,18V6A2,2 0 0 1 4,4Z M4,6V13H20V6Z M4,15V18H20V15Z M16,16H18V17H16Z" />
+                    </ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Síť" Tag="Network">
+                    <ui:NavigationViewItem.IconSource><ui:SymbolIconSource Symbol="Globe" /></ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Energie" Tag="Energy">
+                    <ui:NavigationViewItem.IconSource>
+                        <ui:PathIconSource Data="M0,0H0.01V0.01Z M23.99,23.99H24V24Z M3,7H18A1,1 0 0 1 19,8V10H21V14H19V16A1,1 0 0 1 18,17H3A1,1 0 0 1 2,16V8A1,1 0 0 1 3,7Z M4,9V15H17V9Z M5,10H12V14H5Z" />
+                    </ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="Nastavení" Tag="Settings">
+                    <ui:NavigationViewItem.IconSource><ui:SymbolIconSource Symbol="Settings" /></ui:NavigationViewItem.IconSource>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.FooterMenuItems>
+
+            <TransitioningContentControl Content="{Binding CurrentPage}">
+                <TransitioningContentControl.PageTransition>
+                    <v:EntranceTransition />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
+        </ui:NavigationView>
+    </Panel>
+</Window>

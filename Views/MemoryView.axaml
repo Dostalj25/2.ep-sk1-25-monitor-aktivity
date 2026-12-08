@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:conv="using:ActivityMonitor.Converters"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             x:Class="ActivityMonitor.Views.MemoryView"
+             x:DataType="vm:MemoryViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="32,24" Spacing="16">
+            <TextBlock Classes="page-title" Text="Paměť" />
+            <WrapPanel>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Použito" />
+                        <TextBlock Classes="value" Text="{Binding Used, Converter={x:Static conv:BytesConverter.Instance}}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Volno" />
+                        <TextBlock Classes="value" Text="{Binding Free, Converter={x:Static conv:BytesConverter.Instance}}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Celkem" />
+                        <TextBlock Classes="value" Text="{Binding Total, Converter={x:Static conv:BytesConverter.Instance}}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Využití" />
+                        <TextBlock Classes="value" Text="{Binding UsedPercent, Converter={x:Static conv:PercentConverter.Instance}}" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+            <Border Classes="card">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <TextBlock Classes="section" Text="Využití paměti" />
+                    <TextBlock Grid.Row="1" Classes="caption" Text="Posledních 60 sekund" />
+                    <lvc:CartesianChart Grid.Row="2" Height="260" Margin="0,12,0,0"
+                                        Series="{Binding Chart.Series}" XAxes="{Binding Chart.XAxes}" YAxes="{Binding Chart.YAxes}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4" />
+                </Grid>
+            </Border>
+            <Border Classes="card">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="section" Text="{Binding SwapTitle}" />
+                    <StackPanel Spacing="8" IsVisible="{Binding HasSwap}">
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding SwapPercent}" />
+                        <TextBlock>
+                            <Run Text="Použito " />
+                            <Run FontWeight="SemiBold" Text="{Binding SwapUsed, Converter={x:Static conv:BytesConverter.Instance}}" />
+                            <Run Text=" z " />
+                            <Run FontWeight="SemiBold" Text="{Binding SwapTotal, Converter={x:Static conv:BytesConverter.Instance}}" />
+                            <Run Text=" (" /><Run Text="{Binding SwapPercent, Converter={x:Static conv:PercentConverter.Instance}}" /><Run Text=")" />
+                        </TextBlock>
+                    </StackPanel>
+                    <TextBlock Classes="caption" IsVisible="{Binding !HasSwap}"
+                               Text="Swap / stránkovací soubor se momentálně nepoužívá (nebo není k dispozici)." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

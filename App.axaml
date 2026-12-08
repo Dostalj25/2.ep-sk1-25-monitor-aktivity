@@ -1,0 +1,91 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sty="using:FluentAvalonia.Styling"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             xmlns:v="using:ActivityMonitor.Views"
+             xmlns:svc="using:ActivityMonitor.Services"
+             x:Class="ActivityMonitor.App"
+             Name="Monitor aktivity"
+             RequestedThemeVariant="Default">
+
+    <!-- Page view model -> view -->
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:OverviewViewModel"><v:OverviewView /></DataTemplate>
+        <DataTemplate DataType="vm:ProcessesViewModel"><v:ProcessesView /></DataTemplate>
+        <DataTemplate DataType="vm:CpuViewModel"><v:CpuView /></DataTemplate>
+        <DataTemplate DataType="vm:MemoryViewModel"><v:MemoryView /></DataTemplate>
+        <DataTemplate DataType="vm:DiskViewModel"><v:DiskView /></DataTemplate>
+        <DataTemplate DataType="vm:NetworkViewModel"><v:NetworkView /></DataTemplate>
+        <DataTemplate DataType="vm:EnergyViewModel"><v:EnergyView /></DataTemplate>
+        <DataTemplate DataType="vm:SettingsViewModel"><v:SettingsView /></DataTemplate>
+
+        <!-- Content of the process detail dialog -->
+        <DataTemplate DataType="svc:ProcessDetail">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" MinWidth="420" MaxWidth="560">
+                <Grid.Styles>
+                    <Style Selector="TextBlock">
+                        <Setter Property="Margin" Value="0,4" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
+                    <Style Selector="TextBlock.key">
+                        <Setter Property="Opacity" Value="0.7" />
+                        <Setter Property="Margin" Value="0,4,16,4" />
+                    </Style>
+                </Grid.Styles>
+                <TextBlock Classes="key" Text="PID" />
+                <SelectableTextBlock Grid.Column="1" Margin="0,4" Text="{Binding Pid}" />
+                <TextBlock Grid.Row="1" Classes="key" Text="Uživatel" />
+                <SelectableTextBlock Grid.Row="1" Grid.Column="1" Margin="0,4" Text="{Binding User}" />
+                <TextBlock Grid.Row="2" Classes="key" Text="Cesta" />
+                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Margin="0,4" TextWrapping="Wrap" Text="{Binding Path}" />
+                <TextBlock Grid.Row="3" Classes="key" Text="Spuštěn" />
+                <SelectableTextBlock Grid.Row="3" Grid.Column="1" Margin="0,4" Text="{Binding StartTime}" />
+                <TextBlock Grid.Row="4" Classes="key" Text="Priorita" />
+                <SelectableTextBlock Grid.Row="4" Grid.Column="1" Margin="0,4" Text="{Binding Priority}" />
+            </Grid>
+        </DataTemplate>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <sty:FluentAvaloniaTheme PreferSystemTheme="True" PreferUserAccentColor="True" />
+
+        <!-- Windows 11 style card: rounded corners, hairline border, soft shadow -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="BoxShadow" Value="0 2 6 0 #14000000" />
+        </Style>
+        <Style Selector="Border.tile">
+            <Setter Property="MinWidth" Value="170" />
+            <Setter Property="Margin" Value="0,0,12,12" />
+        </Style>
+        <Style Selector="TextBlock.page-title">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.caption">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style Selector="TextBlock.value">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.big-value">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="ProgressBar">
+            <Setter Property="MinHeight" Value="6" />
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
+    </Application.Styles>
+</Application>

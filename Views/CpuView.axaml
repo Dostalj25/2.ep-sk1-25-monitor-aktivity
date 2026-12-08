@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:conv="using:ActivityMonitor.Converters"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             x:Class="ActivityMonitor.Views.CpuView"
+             x:DataType="vm:CpuViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="32,24" Spacing="16">
+            <TextBlock Classes="page-title" Text="CPU" />
+            <Border Classes="card">
+                <Grid RowDefinitions="Auto,*">
+                    <DockPanel>
+                        <TextBlock Classes="big-value" DockPanel.Dock="Right" Text="{Binding Usage, Converter={x:Static conv:PercentConverter.Instance}}" />
+                        <StackPanel>
+                            <TextBlock Classes="section" Text="Celkové vytížení" />
+                            <TextBlock Classes="caption" Text="Posledních 60 sekund" />
+                        </StackPanel>
+                    </DockPanel>
+                    <lvc:CartesianChart Grid.Row="1" Height="300" Margin="0,12,0,0"
+                                        Series="{Binding Chart.Series}" XAxes="{Binding Chart.XAxes}" YAxes="{Binding Chart.YAxes}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4" />
+                </Grid>
+            </Border>
+            <WrapPanel>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Vytížení" />
+                        <TextBlock Classes="value" Text="{Binding Usage, Converter={x:Static conv:PercentConverter.Instance}}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Logické procesory (jádra)" />
+                        <TextBlock Classes="value" Text="{Binding LogicalCores}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Procesy" />
+                        <TextBlock Classes="value" Text="{Binding ProcessCount}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Vlákna" />
+                        <TextBlock Classes="value" Text="{Binding ThreadCount}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Doba provozu" />
+                        <TextBlock Classes="value" Text="{Binding Uptime}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Architektura" />
+                        <TextBlock Classes="value" Text="{Binding Architecture}" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

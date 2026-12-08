@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:conv="using:ActivityMonitor.Converters"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             xmlns:m="using:ActivityMonitor.Models"
+             x:Class="ActivityMonitor.Views.NetworkView"
+             x:DataType="vm:NetworkViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="32,24" Spacing="16">
+            <TextBlock Classes="page-title" Text="Síť" />
+            <WrapPanel>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Přijato" />
+                        <TextBlock Classes="value" Text="{Binding Received, Converter={x:Static conv:BytesConverter.Instance}, ConverterParameter=rate}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Odesláno" />
+                        <TextBlock Classes="value" Text="{Binding Sent, Converter={x:Static conv:BytesConverter.Instance}, ConverterParameter=rate}" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+            <Border Classes="card">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <TextBlock Classes="section" Text="Provoz" />
+                    <TextBlock Grid.Row="1" Classes="caption" Text="Posledních 60 sekund, všechny adaptéry" />
+                    <lvc:CartesianChart Grid.Row="2" Height="260" Margin="0,12,0,0"
+                                        Series="{Binding Chart.Series}" XAxes="{Binding Chart.XAxes}" YAxes="{Binding Chart.YAxes}"
+                                        LegendPosition="Top" LegendTextPaint="{Binding Chart.LegendPaint}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4" />
+                </Grid>
+            </Border>
+            <TextBlock Classes="section" Text="Aktivní síťové adaptéry" Margin="0,8,0,0" />
+            <ItemsControl ItemsSource="{Binding Adapters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="m:AdapterInfo">
+                        <Border Classes="card">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                <TextBlock FontWeight="SemiBold">
+                                    <Run Text="{Binding Name}" />
+                                    <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="  " />
+                                    <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontWeight="Normal" Text="{Binding Description}" />
+                                </TextBlock>
+                                <TextBlock Grid.Row="1" Classes="caption" Margin="0,4,0,0">
+                                    <Run Text="Typ: " /><Run Text="{Binding Type}" />
+                                    <Run Text=" · Stav: " /><Run Text="{Binding Status}" />
+                                    <Run Text=" · Rychlost: " /><Run Text="{Binding SpeedText}" />
+                                    <Run Text=" · MAC: " /><Run Text="{Binding MacAddress}" />
+                                </TextBlock>
+                                <TextBlock Grid.Row="2" Classes="caption" TextWrapping="Wrap" Margin="0,2,0,0">
+                                    <Run Text="Adresy: " /><Run Text="{Binding Addresses}" />
+                                </TextBlock>
+                                <StackPanel Grid.Column="1" Grid.RowSpan="3" VerticalAlignment="Center" Margin="16,0,0,0">
+                                    <TextBlock HorizontalAlignment="Right">
+                                        <Run Text="↓ " /><Run FontWeight="SemiBold" Text="{Binding ReceivedPerSecond, Converter={x:Static conv:BytesConverter.Instance}, ConverterParameter=rate}" />
+                                    </TextBlock>
+                                    <TextBlock HorizontalAlignment="Right">
+                                        <Run Text="↑ " /><Run FontWeight="SemiBold" Text="{Binding SentPerSecond, Converter={x:Static conv:BytesConverter.Instance}, ConverterParameter=rate}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

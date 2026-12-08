@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:conv="using:ActivityMonitor.Converters"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             x:Class="ActivityMonitor.Views.OverviewView"
+             x:DataType="vm:OverviewViewModel">
+    <ScrollViewer>
+        <Grid Margin="32,24" RowDefinitions="Auto,*,*" ColumnDefinitions="*,*" MinHeight="520">
+            <TextBlock Grid.ColumnSpan="2" Classes="page-title" Text="Přehled" />
+            <Border Classes="card" Grid.Row="1" Grid.Column="0" Margin="0,0,8,16">
+                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                    <TextBlock Classes="section" Text="Procesor (CPU)" />
+                    <TextBlock Grid.Row="1" Classes="big-value" Text="{Binding CpuText}" />
+                    <TextBlock Grid.Row="2" Classes="caption" Text="{Binding CpuDetail}" />
+                    <lvc:CartesianChart Grid.Row="3" MinHeight="110" Margin="-8,8,-8,-8"
+                                        Series="{Binding CpuChart.Series}" XAxes="{Binding CpuChart.XAxes}" YAxes="{Binding CpuChart.YAxes}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4"  />
+                </Grid>
+            </Border>
+            <Border Classes="card" Grid.Row="1" Grid.Column="1" Margin="8,0,0,16">
+                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                    <TextBlock Classes="section" Text="Paměť (RAM)" />
+                    <TextBlock Grid.Row="1" Classes="big-value" Text="{Binding MemoryText}" />
+                    <TextBlock Grid.Row="2" Classes="caption" Text="{Binding MemoryDetail}" />
+                    <lvc:CartesianChart Grid.Row="3" MinHeight="110" Margin="-8,8,-8,-8"
+                                        Series="{Binding MemoryChart.Series}" XAxes="{Binding MemoryChart.XAxes}" YAxes="{Binding MemoryChart.YAxes}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4"  />
+                </Grid>
+            </Border>
+            <Border Classes="card" Grid.Row="2" Grid.Column="0" Margin="0,0,8,0">
+                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                    <TextBlock Classes="section" Text="Disk" />
+                    <TextBlock Grid.Row="1" Classes="big-value" Text="{Binding DiskText}" />
+                    <TextBlock Grid.Row="2" Classes="caption" Text="{Binding DiskDetail}" />
+                    <lvc:CartesianChart Grid.Row="3" MinHeight="110" Margin="-8,8,-8,-8"
+                                        Series="{Binding DiskChart.Series}" XAxes="{Binding DiskChart.XAxes}" YAxes="{Binding DiskChart.YAxes}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4" LegendPosition="Top" LegendTextPaint="{Binding DiskChart.LegendPaint}" />
+                </Grid>
+            </Border>
+            <Border Classes="card" Grid.Row="2" Grid.Column="1" Margin="8,0,0,0">
+                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                    <TextBlock Classes="section" Text="Síť" />
+                    <TextBlock Grid.Row="1" Classes="big-value" Text="{Binding NetworkText}" />
+                    <TextBlock Grid.Row="2" Classes="caption" Text="{Binding NetworkDetail}" />
+                    <lvc:CartesianChart Grid.Row="3" MinHeight="110" Margin="-8,8,-8,-8"
+                                        Series="{Binding NetworkChart.Series}" XAxes="{Binding NetworkChart.XAxes}" YAxes="{Binding NetworkChart.YAxes}"
+                                        TooltipPosition="Hidden" AnimationsSpeed="0:0:0.4" LegendPosition="Top" LegendTextPaint="{Binding NetworkChart.LegendPaint}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

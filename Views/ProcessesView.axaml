@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:conv="using:ActivityMonitor.Converters"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             x:Class="ActivityMonitor.Views.ProcessesView"
+             x:DataType="vm:ProcessesViewModel">
+    <Grid Margin="32,24,32,24" RowDefinitions="Auto,Auto,*">
+        <TextBlock Classes="page-title" Text="Procesy" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0,4,0,12">
+            <TextBox Classes="clearButton" Watermark="Hledat podle názvu…" Width="340" HorizontalAlignment="Left"
+                     Text="{Binding SearchText}" />
+            <TextBlock Grid.Column="1" Classes="caption" VerticalAlignment="Center" Margin="16,0" Text="{Binding Summary}" />
+            <Button Grid.Column="2" Classes="accent" Command="{Binding KillCommand}" ToolTip.Tip="Ukončí vybraný proces">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ui:SymbolIcon Symbol="Dismiss" FontSize="16" />
+                    <TextBlock Text="Ukončit proces" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <Border Grid.Row="2" Classes="card" Padding="0" ClipToBounds="True">
+            <DataGrid x:Name="ProcessGrid"
+                      ItemsSource="{Binding Items}"
+                      SelectedItem="{Binding SelectedProcess}"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      CanUserSortColumns="True"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="True"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      Background="Transparent"
+                      Sorting="OnSorting"
+                      DoubleTapped="OnDoubleTapped">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Podrobnosti" Command="{Binding ShowDetailCommand}" />
+                        <MenuItem Header="Ukončit proces" Command="{Binding KillCommand}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Ikona" Width="80" CanUserSort="False" CanUserResize="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ProcessItemViewModel">
+                                <Panel Width="20" Height="20" HorizontalAlignment="Center">
+                                    <Border CornerRadius="4" Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                            IsVisible="{Binding Icon, Converter={x:Static ObjectConverters.IsNull}}">
+                                        <TextBlock Text="{Binding Initial}" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <Image Source="{Binding Icon}" />
+                                </Panel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn x:DataType="vm:ProcessItemViewModel" Header="Název" SortMemberPath="Name" Width="2*"
+                                        Binding="{Binding Name}" />
+                    <DataGridTextColumn x:DataType="vm:ProcessItemViewModel" Header="% CPU" SortMemberPath="Cpu" Width="100"
+                                        Binding="{Binding Cpu, Converter={x:Static conv:PercentConverter.Instance}}" />
+                    <DataGridTextColumn x:DataType="vm:ProcessItemViewModel" Header="Paměť" SortMemberPath="Memory" Width="110"
+                                        Binding="{Binding Memory, Converter={x:Static conv:BytesConverter.Instance}}" />
+                    <DataGridTextColumn x:DataType="vm:ProcessItemViewModel" Header="Vlákna" SortMemberPath="Threads" Width="90"
+                                        Binding="{Binding Threads}" />
+                    <DataGridTextColumn x:DataType="vm:ProcessItemViewModel" Header="PID" SortMemberPath="Pid" Width="90"
+                                        Binding="{Binding Pid}" />
+                    <DataGridTextColumn x:DataType="vm:ProcessItemViewModel" Header="Uživatel" SortMemberPath="User" Width="*"
+                                        Binding="{Binding User}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

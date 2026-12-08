@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             x:Class="ActivityMonitor.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="32,24" Spacing="6" MaxWidth="900" HorizontalAlignment="Stretch">
+            <TextBlock Classes="page-title" Text="Nastavení" />
+
+            <ui:SettingsExpander Header="Interval obnovy" Description="Jak často se načítají data ze systému">
+                <ui:SettingsExpander.IconSource><ui:SymbolIconSource Symbol="Clock" /></ui:SettingsExpander.IconSource>
+                <ui:SettingsExpander.Footer>
+                    <ComboBox MinWidth="180" ItemsSource="{Binding IntervalNames}" SelectedIndex="{Binding IntervalIndex}" />
+                </ui:SettingsExpander.Footer>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Header="Režim vzhledu" Description="Světlý, tmavý, nebo podle nastavení systému">
+                <ui:SettingsExpander.IconSource><ui:SymbolIconSource Symbol="DarkTheme" /></ui:SettingsExpander.IconSource>
+                <ui:SettingsExpander.Footer>
+                    <ComboBox MinWidth="180" ItemsSource="{Binding ThemeNames}" SelectedIndex="{Binding ThemeIndex}" />
+                </ui:SettingsExpander.Footer>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Header="Barva akcentu" Description="Zvýraznění v menu, ovládacích prvcích a grafech">
+                <ui:SettingsExpander.IconSource><ui:SymbolIconSource Symbol="Highlight" /></ui:SettingsExpander.IconSource>
+                <ui:SettingsExpander.Footer>
+                    <ComboBox MinWidth="180" ItemsSource="{Binding Accents}" SelectedItem="{Binding SelectedAccent}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AccentOption">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Panel Width="16" Height="16">
+                                        <Ellipse Fill="{DynamicResource AccentFillColorDefaultBrush}" IsVisible="{Binding IsSystem}" />
+                                        <Ellipse Fill="{Binding Brush}" IsVisible="{Binding !IsSystem}" />
+                                    </Panel>
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </ui:SettingsExpander.Footer>
+            </ui:SettingsExpander>
+
+            <TextBlock Classes="caption" Margin="4,12,0,0" TextWrapping="Wrap"
+                       Text="Nastavení se ukládá automaticky do složky s daty aplikace." />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

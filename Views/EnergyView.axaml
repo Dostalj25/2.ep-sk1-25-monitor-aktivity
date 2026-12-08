@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:conv="using:ActivityMonitor.Converters"
+             xmlns:vm="using:ActivityMonitor.ViewModels"
+             x:Class="ActivityMonitor.Views.EnergyView"
+             x:DataType="vm:EnergyViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="32,24" Spacing="16">
+            <TextBlock Classes="page-title" Text="Energie" />
+
+            <Border Classes="card" IsVisible="{Binding HasBattery}">
+                <StackPanel Spacing="12">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Classes="big-value"
+                                   Text="{Binding Percent, Converter={x:Static conv:PercentConverter.Instance}}" />
+                        <StackPanel>
+                            <TextBlock Classes="section" Text="Baterie" />
+                            <TextBlock Classes="caption" Text="{Binding Status}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent}" MinHeight="10" CornerRadius="5" />
+                </StackPanel>
+            </Border>
+
+            <WrapPanel IsVisible="{Binding HasBattery}">
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Stav" />
+                        <TextBlock Classes="value" Text="{Binding Status}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Zdroj napájení" />
+                        <TextBlock Classes="value" Text="{Binding PowerSource}" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card tile">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Zbývající čas" />
+                        <TextBlock Classes="value" Text="{Binding Remaining}" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Classes="card" IsVisible="{Binding !HasBattery}">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="value" Text="Bez baterie" />
+                    <TextBlock Classes="caption" TextWrapping="Wrap"
+                               Text="V tomto počítači nebyla nalezena žádná baterie. Zařízení je napájeno ze sítě." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
